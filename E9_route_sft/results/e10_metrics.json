@@ -1,0 +1,389 @@
+{
+  "sft": {
+    "scores": {
+      "before": {
+        "policy": "sft",
+        "tp": 153,
+        "fp": 108,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 4,
+        "correct": 83,
+        "boundary": 82,
+        "exact": 46,
+        "contrast_rate": 0.008,
+        "clear_solved": 0.15427509293680297,
+        "clear_boundary": 0.1524163568773234
+      },
+      "before_rag": {
+        "policy": "sft",
+        "tp": 153,
+        "fp": 108,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 15,
+        "correct": 165,
+        "boundary": 164,
+        "exact": 119,
+        "contrast_rate": 0.03,
+        "clear_solved": 0.3066914498141264,
+        "clear_boundary": 0.3048327137546468
+      },
+      "after": {
+        "policy": "sft",
+        "tp": 153,
+        "fp": 108,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 16,
+        "correct": 70,
+        "boundary": 69,
+        "exact": 60,
+        "contrast_rate": 0.032,
+        "clear_solved": 0.13011152416356878,
+        "clear_boundary": 0.12825278810408922
+      },
+      "after_rag": {
+        "policy": "sft",
+        "tp": 153,
+        "fp": 108,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 20,
+        "correct": 148,
+        "boundary": 148,
+        "exact": 137,
+        "contrast_rate": 0.04,
+        "clear_solved": 0.275092936802974,
+        "clear_boundary": 0.275092936802974
+      }
+    },
+    "retrieval_delta": {
+      "correct": {
+        "gained": 90,
+        "lost": 12,
+        "delta": 0.1449814126394052,
+        "low": 0.10966542750929369,
+        "high": 0.1821561338289963
+      },
+      "boundary": {
+        "gained": 90,
+        "lost": 11,
+        "delta": 0.14684014869888476,
+        "low": 0.11338289962825279,
+        "high": 0.1821561338289963
+      },
+      "hits": {
+        "gained": 8,
+        "lost": 4,
+        "delta": 0.008,
+        "low": -0.006,
+        "high": 0.022
+      }
+    },
+    "training_delta": {
+      "correct": {
+        "gained": 14,
+        "lost": 31,
+        "delta": -0.031598513011152414,
+        "low": -0.05762081784386617,
+        "high": -0.007434944237918215
+      },
+      "boundary": {
+        "gained": 15,
+        "lost": 31,
+        "delta": -0.02973977695167286,
+        "low": -0.05390334572490706,
+        "high": -0.0055762081784386614
+      },
+      "hits": {
+        "gained": 14,
+        "lost": 9,
+        "delta": 0.01,
+        "low": -0.008,
+        "high": 0.028
+      }
+    },
+    "combined_delta": {
+      "correct": {
+        "gained": 90,
+        "lost": 25,
+        "delta": 0.120817843866171,
+        "low": 0.08364312267657993,
+        "high": 0.15985130111524162
+      },
+      "boundary": {
+        "gained": 91,
+        "lost": 25,
+        "delta": 0.12267657992565056,
+        "low": 0.08550185873605948,
+        "high": 0.15989776951672793
+      },
+      "hits": {
+        "gained": 19,
+        "lost": 3,
+        "delta": 0.032,
+        "low": 0.014,
+        "high": 0.05
+      }
+    }
+  },
+  "default": {
+    "scores": {
+      "before": {
+        "policy": "default",
+        "tp": 305,
+        "fp": 178,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 10,
+        "correct": 66,
+        "boundary": 65,
+        "exact": 38,
+        "contrast_rate": 0.02,
+        "clear_solved": 0.12267657992565056,
+        "clear_boundary": 0.120817843866171
+      },
+      "before_rag": {
+        "policy": "default",
+        "tp": 305,
+        "fp": 178,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 21,
+        "correct": 140,
+        "boundary": 139,
+        "exact": 111,
+        "contrast_rate": 0.042,
+        "clear_solved": 0.26022304832713755,
+        "clear_boundary": 0.258364312267658
+      },
+      "after": {
+        "policy": "default",
+        "tp": 305,
+        "fp": 178,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 36,
+        "correct": 55,
+        "boundary": 53,
+        "exact": 47,
+        "contrast_rate": 0.072,
+        "clear_solved": 0.10223048327137546,
+        "clear_boundary": 0.09851301115241635
+      },
+      "after_rag": {
+        "policy": "default",
+        "tp": 305,
+        "fp": 178,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 37,
+        "correct": 125,
+        "boundary": 125,
+        "exact": 117,
+        "contrast_rate": 0.074,
+        "clear_solved": 0.23234200743494424,
+        "clear_boundary": 0.23234200743494424
+      }
+    },
+    "retrieval_delta": {
+      "correct": {
+        "gained": 81,
+        "lost": 11,
+        "delta": 0.13011152416356878,
+        "low": 0.09665427509293681,
+        "high": 0.16356877323420074
+      },
+      "boundary": {
+        "gained": 81,
+        "lost": 9,
+        "delta": 0.13382899628252787,
+        "low": 0.10223048327137546,
+        "high": 0.16728624535315986
+      },
+      "hits": {
+        "gained": 13,
+        "lost": 12,
+        "delta": 0.002,
+        "low": -0.018,
+        "high": 0.022
+      }
+    },
+    "training_delta": {
+      "correct": {
+        "gained": 11,
+        "lost": 26,
+        "delta": -0.027881040892193308,
+        "low": -0.05018587360594796,
+        "high": -0.007434944237918215
+      },
+      "boundary": {
+        "gained": 12,
+        "lost": 26,
+        "delta": -0.026022304832713755,
+        "low": -0.048327137546468404,
+        "high": -0.0037174721189591076
+      },
+      "hits": {
+        "gained": 28,
+        "lost": 12,
+        "delta": 0.032,
+        "low": 0.006,
+        "high": 0.056
+      }
+    },
+    "combined_delta": {
+      "correct": {
+        "gained": 80,
+        "lost": 21,
+        "delta": 0.10966542750929369,
+        "low": 0.0762081784386617,
+        "high": 0.1449814126394052
+      },
+      "boundary": {
+        "gained": 81,
+        "lost": 21,
+        "delta": 0.11152416356877323,
+        "low": 0.0762081784386617,
+        "high": 0.14869888475836432
+      },
+      "hits": {
+        "gained": 35,
+        "lost": 8,
+        "delta": 0.054,
+        "low": 0.03,
+        "high": 0.08
+      }
+    }
+  },
+  "cautious": {
+    "scores": {
+      "before": {
+        "policy": "cautious",
+        "tp": 183,
+        "fp": 115,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 6,
+        "correct": 74,
+        "boundary": 73,
+        "exact": 43,
+        "contrast_rate": 0.012,
+        "clear_solved": 0.137546468401487,
+        "clear_boundary": 0.13568773234200743
+      },
+      "before_rag": {
+        "policy": "cautious",
+        "tp": 183,
+        "fp": 115,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 11,
+        "correct": 161,
+        "boundary": 160,
+        "exact": 125,
+        "contrast_rate": 0.022,
+        "clear_solved": 0.2992565055762082,
+        "clear_boundary": 0.29739776951672864
+      },
+      "after": {
+        "policy": "cautious",
+        "tp": 183,
+        "fp": 115,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 27,
+        "correct": 68,
+        "boundary": 66,
+        "exact": 57,
+        "contrast_rate": 0.054,
+        "clear_solved": 0.12639405204460966,
+        "clear_boundary": 0.12267657992565056
+      },
+      "after_rag": {
+        "policy": "cautious",
+        "tp": 183,
+        "fp": 115,
+        "n_amb": 500,
+        "n_clear": 538,
+        "contrast_hits": 25,
+        "correct": 148,
+        "boundary": 148,
+        "exact": 138,
+        "contrast_rate": 0.05,
+        "clear_solved": 0.275092936802974,
+        "clear_boundary": 0.275092936802974
+      }
+    },
+    "retrieval_delta": {
+      "correct": {
+        "gained": 95,
+        "lost": 15,
+        "delta": 0.14869888475836432,
+        "low": 0.11152416356877323,
+        "high": 0.18587360594795538
+      },
+      "boundary": {
+        "gained": 95,
+        "lost": 13,
+        "delta": 0.1524163568773234,
+        "low": 0.11895910780669144,
+        "high": 0.18773234200743494
+      },
+      "hits": {
+        "gained": 8,
+        "lost": 10,
+        "delta": -0.004,
+        "low": -0.02,
+        "high": 0.012
+      }
+    },
+    "training_delta": {
+      "correct": {
+        "gained": 18,
+        "lost": 31,
+        "delta": -0.024163568773234202,
+        "low": -0.048327137546468404,
+        "high": 0.0018587360594795538
+      },
+      "boundary": {
+        "gained": 19,
+        "lost": 31,
+        "delta": -0.022304832713754646,
+        "low": -0.048327137546468404,
+        "high": 0.0018587360594795538
+      },
+      "hits": {
+        "gained": 21,
+        "lost": 7,
+        "delta": 0.028,
+        "low": 0.008,
+        "high": 0.048
+      }
+    },
+    "combined_delta": {
+      "correct": {
+        "gained": 98,
+        "lost": 24,
+        "delta": 0.137546468401487,
+        "low": 0.10037174721189591,
+        "high": 0.17662639405204394
+      },
+      "boundary": {
+        "gained": 99,
+        "lost": 24,
+        "delta": 0.13940520446096655,
+        "low": 0.10037174721189591,
+        "high": 0.17843866171003717
+      },
+      "hits": {
+        "gained": 25,
+        "lost": 6,
+        "delta": 0.038,
+        "low": 0.016,
+        "high": 0.06
+      }
+    }
+  }
+}
