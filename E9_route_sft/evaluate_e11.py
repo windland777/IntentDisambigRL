@@ -11,7 +11,7 @@ from evaluate import RESULTS, generate, load, write_json
 from score import contrast_hit, differences, metrics
 
 
-RUN = Path.home() / "cache/intent/e11_clarify"
+RUN = Path(__file__).resolve().parents[1] / "cache/e11_clarify"
 
 
 def diagnostics(rows, predictions):
@@ -25,7 +25,7 @@ def diagnostics(rows, predictions):
 def main():
     validation, test = evaluation("val200"), evaluation("test")
     all_rows = validation + test
-    with np.load(Path.home() / "cache/intent/e7.npz") as cache:
+    with np.load(Path(__file__).resolve().parents[1] / "cache/e7.npz") as cache:
         end = len(cache["questions"]) - len(validation)
         section = slice(end-len(all_rows), end)
         questions = cache["questions"][section].tolist()

@@ -2,13 +2,13 @@
 where possible.
 
   detection   ambiguous questions: recall = says ambiguous (Path A);  unambiguous: FPR = says ambiguous (over-clarifies)
-              balanced accuracy = (recall + (1 - FPR)) / 2   (the author's F1 on an 85%-ambiguous set rewards always-A)
+              balanced accuracy = (recall + (1 - FPR)) / 2   (class imbalance can inflate the F1 of an always-ambiguous policy)
   Path A      on ambiguous questions answered with Path A: judge coverage of gold interpretations, clarify judge,
               #interpretations vs #gold, clarify length, assess probability sum
   Path B      on unambiguous questions answered with Path B: answer correct? (normalized containment of any gold /
               NQ answer) -- the reward never checks this
   other       reward (score), format, thinking closed, response chars, think chars
-Usage: python analyze_ida.py <dump.jsonl> [...]   (env SPLIT=author588|balanced with data/test_full.parquet)
+Usage: python analyze_ida.py <dump.jsonl> [...]   (env SPLIT=subset588|balanced with data/test_full.parquet)
 """
 import json
 import os
@@ -19,7 +19,7 @@ import unicodedata
 
 import pandas as pd
 
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def norm(s):
@@ -87,18 +87,18 @@ def analyze(rows, nq_by_q=None):
 
 
 def main():
-    nq_by_q, author = {}, set()
+    nq_by_q, subset = {}, set()
     if os.path.exists("data/test_full.parquet"):
         for p in ["data/test_full.parquet", "data/val200.parquet", "data/train.parquet"]:
             for e in pd.read_parquet(p)["extra_info"]:
                 nq_by_q[e["question"].strip()] = json.loads(e["nq_answer"])
-                if e.get("author_test"):
-                    author.add(e["question"].strip())
+                if e.get("subset_test"):
+                    subset.add(e["question"].strip())
     for path in sys.argv[1:]:
         rows = [json.loads(l) for l in open(path, encoding="utf-8")]
         splits = {"all": rows}
-        if any(question_of(r["input"]) in author for r in rows):
-            splits["author588"] = [r for r in rows if question_of(r["input"]) in author]
+        if any(question_of(r["input"]) in subset for r in rows):
+            splits["subset588"] = [r for r in rows if question_of(r["input"]) in subset]
         for name, R in splits.items():
             a = analyze(R, nq_by_q)
             print(f"{path} [{name}] " + " ".join(f"{k}={v:.3f}" if isinstance(v, float) else f"{k}={v}" for k, v in a.items()))

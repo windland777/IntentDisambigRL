@@ -1,4 +1,4 @@
-"""E10: add E7's frozen verbatim-query snippets after routing, keeping the E9 policies fixed."""
+"""E10: add E7's frozen original-query snippets after routing, keeping the E9 policies fixed."""
 import json
 from pathlib import Path
 
@@ -12,7 +12,7 @@ from score import differences, metrics
 def main():
     rows = evaluation("test")
     questions = [r["question"] for r in rows]
-    with np.load(Path.home() / "cache/intent/e7.npz") as cache:
+    with np.load(Path(__file__).resolve().parents[1] / "cache/e7.npz") as cache:
         # E7 ends with a second copy of val200 for its web-cache check.
         end = len(cache["questions"]) - 200
         start = end - len(rows)

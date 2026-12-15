@@ -93,7 +93,7 @@ def dpo(items, docs):
     """Use E14's high-LR epoch 2 as a fixed implicit reward model, never for generation."""
     from peft import PeftModel
     tok, base, _ = load_model()
-    model = PeftModel.from_pretrained(base, Path.home()/"cache/intent/e14_dpo/lr8e-5/epoch-2").eval()
+    model = PeftModel.from_pretrained(base, Path(__file__).resolve().parents[1] / "cache/e14_dpo/lr8e-5/epoch-2").eval()
     result = {}
     for offset in range(0,len(items),16):
         batch = items[offset:offset+16]

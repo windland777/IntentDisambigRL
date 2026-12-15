@@ -36,9 +36,9 @@ def encode(model_dir, questions, batch_size=32):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path.home() / "projects/ida_local/data")
+    parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parents[1] / "data")
     parser.add_argument("--model", type=Path, default=Path.home() / "models/Qwen3-0.6B")
-    parser.add_argument("--output", type=Path, default=Path.home() / "cache/intent/qwen_features.npz")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "cache/qwen_features.npz")
     args = parser.parse_args()
     torch.set_num_threads(6)
     questions = []

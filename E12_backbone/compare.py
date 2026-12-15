@@ -44,7 +44,7 @@ def load_model():
 
 
 def retrieval():
-    with np.load(Path.home() / "cache/intent/e7.npz") as cache:
+    with np.load(Path(__file__).resolve().parents[1] / "cache/e7.npz") as cache:
         # Exclude the additional web search validation copy, as in E10.
         return {q: json.loads(d) for q, d in zip(cache["questions"][:-200], cache["documents"][:-200])}
 

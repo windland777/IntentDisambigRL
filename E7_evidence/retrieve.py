@@ -1,4 +1,4 @@
-"""Replay verbatim searches, strip markup and encode titles on the CPU."""
+"""Replay cached searches, strip markup and encode titles on the CPU."""
 import argparse
 import html
 import json
@@ -51,11 +51,11 @@ def web_results(connection, question):
 def main():
     parser = argparse.ArgumentParser()
     home = Path.home()
-    parser.add_argument("--source", type=Path, default=home / "projects/IntentDisambigRL/data")
-    parser.add_argument("--splits", type=Path, default=home / "projects/ida_local/data")
-    parser.add_argument("--web", type=Path, default=home / "projects/search_agent/cache/search.sqlite")
+    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1] / "raw/data")
+    parser.add_argument("--splits", type=Path, default=Path(__file__).resolve().parents[1] / "data")
+    parser.add_argument("--web", type=Path, default=Path(__file__).resolve().parents[1] / "cache/search.sqlite")
     parser.add_argument("--model", type=Path, default=home / "models/Qwen3-0.6B")
-    parser.add_argument("--out", type=Path, default=home / "cache/intent/e7.npz")
+    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "cache/e7.npz")
     args = parser.parse_args()
     hits = wiki_results(args.source)
     records = []

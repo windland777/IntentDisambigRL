@@ -8,9 +8,9 @@ import sys
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "projects/ida_local/data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 MODEL = Path.home() / "models/Qwen3-1.7B-ida-sft"
-RUN = Path.home() / "cache/intent/e9_route_sft"
+RUN = Path(__file__).resolve().parents[1] / "cache/e9_route_sft"
 sys.path.insert(0, str(HERE.parent / "E8_routing"))
 from generate import PROMPTS
 

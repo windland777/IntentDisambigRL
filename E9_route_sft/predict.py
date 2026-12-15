@@ -59,7 +59,7 @@ if __name__ == "__main__":
     if not all(questions):
         parser.error("Empty question")
     evidence = None
-    cache_path = Path.home() / "cache/intent/e7.npz"
+    cache_path = Path(__file__).resolve().parents[1] / "cache/e7.npz"
     if args.replay or (args.variant == "e10" and not args.evidence and cache_path.exists()):
         with np.load(cache_path) as cache:
             # Exclude the final web200 duplicate of val200.

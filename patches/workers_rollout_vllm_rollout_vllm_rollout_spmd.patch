@@ -1,0 +1,64 @@
+--- a/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
++++ b/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
+@@ -93,6 +93,12 @@
+     VLLMHijack.hijack()
+ 
+ 
++# [SSQA-PATCH] fixed id of the policy LoRA in async (agent-loop) mode: the vLLM server references the same id
++VERL_LORA_INT_ID = 1
++VERL_LORA_NAME = "verl_policy_lora"
++VERL_LORA_PATH = "verl_policy_lora_path"
++
++
+ class vLLMRollout(BaseRollout):
+     def __init__(
+         self,
+@@ -338,6 +344,7 @@
+                 lora_requests = [
+                     LoRARequest(lora_name=f"{lora_int_id}", lora_int_id=lora_int_id, lora_path="/simon-stub-path")
+                 ] * batch_size
++            print(f"[LORA-DEBUG] generate: listed={lora_int_ids} using={lora_requests[0].lora_int_id if lora_requests else None}", flush=True)
+ 
+         # users can customize different sampling_params at different run
+         with self.update_sampling_params(**kwargs):
+@@ -447,8 +454,12 @@
+                 peft_config=asdict(peft_config),
+                 lora_tensors=dict(weights),
+             )
++            _t = lora_reqest.lora_tensors
++            _bn = sum(float(v.float().norm()) for k, v in _t.items() if "lora_B" in k)
++            print(f"[LORA-DEBUG] add_lora id={lora_int_id} n_tensors={len(_t)} sum|B|={_bn:.4f} "
++                  f"sample_keys={list(_t)[:2]}", flush=True)
+             self.inference_engine.llm_engine.add_lora(lora_reqest)
+-            logger.info(f"vLLM load weights, loaded_params: {len(weights)}")
++            print(f"[LORA-DEBUG] loras after add: {list(self.inference_engine.llm_engine.list_loras())}", flush=True)
+         else:
+             from verl.utils.vllm.patch import patch_vllm_moe_model_weight_loader
+ 
+@@ -592,16 +603,20 @@
+         """
+         peft_config, base_sync_done = kwargs.get("peft_config", None), kwargs.get("base_sync_done", False)
+         if peft_config and base_sync_done:
+-            lora_int_id = int(time.time_ns() % 0x7FFFFFFF)
++            # [SSQA-PATCH] replace the policy LoRA under a fixed id (was: a new random id every step, which the
++            # async server never referenced -> generation silently stayed on the base model)
+             lora_reqest = TensorLoRARequest(
+-                lora_name=f"{lora_int_id}",
+-                lora_int_id=lora_int_id,
+-                lora_path="simon_lora_path",
++                lora_name=VERL_LORA_NAME,
++                lora_int_id=VERL_LORA_INT_ID,
++                lora_path=VERL_LORA_PATH,
+                 peft_config=asdict(peft_config),
+                 lora_tensors=dict(weights),
+             )
+-            self.inference_engine.worker.add_lora(lora_reqest)
+-            logger.info(f"vLLM load weights, loaded_params: {len(weights)}")
++            _t = lora_reqest.lora_tensors
++            _bn = sum(float(v.float().norm()) for k, v in _t.items() if "lora_B" in k)
++            self.inference_engine.worker.remove_lora(VERL_LORA_INT_ID)
++            ok = self.inference_engine.worker.add_lora(lora_reqest)
++            print(f"[LORA-DEBUG][async] add_lora id={VERL_LORA_INT_ID} ok={ok} n_tensors={len(_t)} sum|B|={_bn:.4f}", flush=True)
+         else:
+             from verl.utils.vllm.patch import patch_vllm_moe_model_weight_loader
+ 

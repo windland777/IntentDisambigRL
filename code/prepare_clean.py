@@ -7,7 +7,7 @@ Rule (fixed before looking at the training-set votes):
 then balanced 50/50 (all kept clear questions + an equal random sample of kept ambiguous ones), because an imbalanced mix
 drives GRPO to a constant policy (findings 2 of the README).
 
-Pool = train.parquet (author's RL data) + train_bal.parquet (adds 1747 unused clear questions), deduplicated by id.
+Pool = train.parquet (RL pool) + train_bal.parquet (adds 1747 unused clear questions), deduplicated by id.
 Also writes data/vote_subsets.json: for val200 and test_full, which questions are
   agree    (>= 3/4 votes match the label)   -- where the label is recoverable from the text
   conflict (>= 3/4 votes contradict it)     -- where a text-based detector is expected to "fail" against the label
@@ -20,7 +20,7 @@ import pandas as pd
 ap = argparse.ArgumentParser()
 ap.add_argument("--votes", default="votes/deepseek-flash_t0.7.jsonl"); ap.add_argument("--k", type=int, default=4)
 args = ap.parse_args()
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 votes = collections.defaultdict(dict)
 for l in open(args.votes):

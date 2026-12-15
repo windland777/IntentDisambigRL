@@ -1,0 +1,14 @@
+--- a/verl/trainer/constants_ppo.py
++++ b/verl/trainer/constants_ppo.py
+@@ -54,7 +54,10 @@
+     for key in [
+         "SWANLAB_API_KEY", "SWANLAB_LOG_DIR", "SWANLAB_MODE", 
+         "SGLANG_LOG_LEVEL", "HYDRA_FULL_ERROR", "DIST_INIT_METHOD", 
+-        "JUDGE_SERVER", "JUDGE_MODEL", "VLLM_WORKER_MULTIPROC_METHOD", "NCCL_CUMEM_ENABLE"]:
++        "JUDGE_SERVER", "JUDGE_MODEL", "VLLM_WORKER_MULTIPROC_METHOD", "NCCL_CUMEM_ENABLE",
++        # [SSQA-PATCH] search agent: judge API, search cache, tool-call stop string
++        "JUDGE_API_BASE", "JUDGE_API_KEY_FILE", "JUDGE_MODE", "JUDGE_CACHE_PATH",
++        "SEARCH_CACHE_PATH", "VERL_ROLLOUT_STOP", "SEARCH_BACKEND", "SEARCH_TIMEOUT"]:
+         val = os.getenv(key)
+         if val is not None:
+             runtime_env["env_vars"][key] = val

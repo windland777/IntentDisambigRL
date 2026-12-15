@@ -1,6 +1,6 @@
 """Class-balanced RL training set (50% ambiguous / 50% unambiguous) for the over-clarification experiment.
 
-Why: train.parquet is 85% ambiguous (the author's rl_rebalanced). Under GRPO the per-question reward scale cancels
+Why: train.parquet is 85% ambiguous (rl_rebalanced). Under GRPO the per-question reward scale cancels
 (advantages are std-normalised per group), so class imbalance cannot be fixed by re-weighting the reward -- only the
 sampling mix sets how often the policy is pushed toward "ambiguous" vs "clear".
 Singles: the 705 of train.parquet + unused singles of rl.jsonl (not val/test) + sft.jsonl singles never used as SFT traces.
@@ -10,8 +10,8 @@ Output: data/train_bal.parquet (same row format as train.parquet)
 import json, os, random
 import pandas as pd
 
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.expanduser("~/projects/IntentDisambigRL/data")
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.environ.get("IDA_SOURCE", "raw/data")
 load = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
 typ = lambda s: (s["annotations"]["type"][0] if isinstance(s["annotations"]["type"], list) else s["annotations"]["type"])
 

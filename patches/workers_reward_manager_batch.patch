@@ -1,0 +1,11 @@
+--- a/verl/workers/reward_manager/batch.py
++++ b/verl/workers/reward_manager/batch.py
+@@ -77,7 +77,7 @@
+ 
+         return scores
+ 
+-    def __call__(self, data: DataProto, return_dict: bool = False) -> torch.Tensor | dict[str, Any]:
++    def __call__(self, data: DataProto, global_steps: int = 0, return_dict: bool = False) -> torch.Tensor | dict[str, Any]:
+         # If there is rm score, we directly return rm score. Otherwise, we compute via rm_score_fn
+         if "rm_scores" in data.batch.keys():
+             if return_dict:

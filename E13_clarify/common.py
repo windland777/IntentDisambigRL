@@ -3,7 +3,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-RUN = Path.home() / "cache/intent/e13_clarify"
+RUN = Path(__file__).resolve().parents[1] / "cache/e13_clarify"
 sys.path.insert(0, str(HERE.parent / "E12_backbone"))
 from compare import load_model, retrieval, generate, write_json, evaluation
 from data import prompt, task_rows, normalize

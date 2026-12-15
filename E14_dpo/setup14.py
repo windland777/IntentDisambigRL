@@ -6,7 +6,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 PREV = HERE.parent / "E13_clarify"
 RESULTS = HERE / "results"
-RUN = Path.home() / "cache/intent/e14_dpo"
+RUN = Path(__file__).resolve().parents[1] / "cache/e14_dpo"
 sys.path.insert(0, str(PREV))
 from common import load_model, retrieval, prompt, evaluation, normalize, write_json, task_rows
 from evaluate13 import infer

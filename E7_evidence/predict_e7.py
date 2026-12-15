@@ -35,7 +35,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
     parser.add_argument("--results", type=Path, help="JSON list of objects with title and snippet")
-    parser.add_argument("--cache", type=Path, default=Path.home() / "projects/search_agent/cache/search.sqlite")
+    parser.add_argument("--cache", type=Path, default=Path(__file__).resolve().parents[1] / "cache/search.sqlite")
     parser.add_argument("--model", type=Path, default=Path.home() / "models/Qwen3-0.6B")
     parser.add_argument("--cautious", action="store_true")
     args = parser.parse_args()

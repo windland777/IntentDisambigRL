@@ -142,7 +142,7 @@ def evaluate(cases, outputs, review):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path.home() / "projects/ida_local")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--prepare-review", action="store_true")
     args = parser.parse_args()
     cases = read_data(args.root)

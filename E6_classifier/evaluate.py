@@ -109,8 +109,8 @@ def write_csv(path, records):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path.home() / "projects/ida_local")
-    parser.add_argument("--cache", type=Path, default=Path.home() / "cache/intent/qwen_features.npz")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--cache", type=Path, default=Path(__file__).resolve().parents[1] / "cache/qwen_features.npz")
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "results")
     parser.add_argument("--standalone", action="store_true",
                         help="Fit and score the classifiers without archived generation logs")

@@ -42,6 +42,21 @@ AmbigQA 测试集包含 500 道有歧义问题与 538 道清晰问题。冻结 Q
 | [E13](E13_clarify/) · [E14](E14_dpo/) | 澄清专项 LoRA 与 110 组偏好样本的 DPO 实验 |
 | [E15](E15_best_of_4/) · [E16](E16_dimensions/) | 四候选重排与缺失信息识别。验证结果未支持替换 E12 单次生成 |
 
+## SFT 与 GRPO
+
+[数据转换](code/prepare_data.py) 从 raw/data/ 读取 AmbigQA 训练样本和 SFT 对话，从 raw/eval/dataset/ 读取评测子集。脚本检查提示词一致性，并将生成的表写入 data/。[平衡采样](code/prepare_balanced.py) 按问题标识和题面排除重叠样本。
+
+训练环境使用带有 [配套补丁](patches/) 的 verl 0.6.0、PyTorch 2.7.1、Transformers 4.57.1、vLLM 0.10.0 和 PEFT 0.17.1。训练前需准备数据与模型，并为语义评审配置 OpenAI 兼容服务，评审请求可能产生费用。JUDGE_API_KEY_FILE 指向本地凭据文件，JUDGE_API_BASE 和 JUDGE_MODEL 控制服务及模型。
+
+    python code/prepare_data.py
+    python code/prepare_balanced.py
+    EXP=sft-1.7b bash code/run_sft.sh
+    # 将 SFT_CHECKPOINT 设置为上一步选定的 global_step_N 目录。
+    python code/merge_lora.py --ckpt "$SFT_CHECKPOINT" --base "$HOME/models/Qwen3-1.7B" --out "$HOME/models/Qwen3-1.7B-ida-sft"
+    EXP=balanced TRAIN=data/train_bal.parquet REWARD=disambig_reward_v2.py bash code/run_rl.sh
+
+SFT 结束后先合并适配器，并将 MODEL 设为合并后的模型路径，再启动 GRPO。[批量奖励](code/disambig_reward.py) 评估输出格式、歧义判断、解释覆盖率和追问有效性。[可选约束](code/disambig_reward_v2.py) 支持拒绝未闭合的推理段，并对直接回答的正确性评分。运行 python code/test_reward_batch.py 可用模拟评审测试两条分支，无需网络。评审提示、模型和版本会影响打分，历史实验表用于对照。
+
 ## 独立训练分类器
 
 在 Python 3.11 或 3.12 环境安装 requirements.txt。特征抽取与预测另需 PyTorch 和 Transformers，实验使用 2.7.1 和 4.57.1。将本地 Qwen3-0.6B 模型放在 ~/models/Qwen3-0.6B。

@@ -116,8 +116,8 @@ def compare(split, y, baseline, scores, thresholds):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path.home() / "projects/ida_local")
-    parser.add_argument("--cache", type=Path, default=Path.home() / "cache/intent")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--cache", type=Path, default=Path(__file__).resolve().parents[1] / "cache")
     parser.add_argument("--out", type=Path, default=HERE / "results")
     args = parser.parse_args()
     (train_q, train_y), (val, val_y), (test, test_y) = load_splits(args.root)
