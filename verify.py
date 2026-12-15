@@ -15,7 +15,13 @@ def rows(name):
 
 
 def main():
-    table = {r["model"]: r for r in rows("E6_classifier/results/metrics.csv")
+    policies = rows("training/routing_metrics.csv")
+    assert len(policies) == 10
+    for record in policies:
+        assert float(record["n"]) == 1038
+        expected = (float(record["recall_amb"]) + 1 - float(record["fpr_una"])) / 2
+        assert math.isclose(expected, float(record["bal_acc"]))
+    table = {r["model"]: r for r in rows("classifier/results/metrics.csv")
              if r["split"] == "test"}
     for name in ("SFT", "tfidf", "qwen", "qwen_cautious"):
         row = table[name]
@@ -23,14 +29,14 @@ def main():
         score = (float(row["recall"]) + 1 - float(row["fpr"])) / 2
         assert math.isclose(score, float(row["balanced_accuracy"]))
         print(f"{name:<14} balanced accuracy {score:.2%}")
-    decisions = {r["policy"]: r for r in rows("E8_routing/results/metrics.csv")}
-    base = decisions["e6"]
+    decisions = {r["policy"]: r for r in rows("routing/results/metrics.csv")}
+    base = decisions["classifier"]
     assert int(base["tp"]) == 305 and int(base["fp"]) == 178
     assert math.isclose((305 / 500 + 1 - 178 / 538) / 2, float(table["qwen"]["balanced_accuracy"]))
-    records = json.loads((ROOT / "E12_backbone/results/metrics.json").read_text(encoding="utf-8"))
+    records = json.loads((ROOT / "qa/results/metrics.json").read_text(encoding="utf-8"))
     versions = records["all"]["default"]
     hits = [int(base["clear_correct"])]
-    for name in ("e10", "e12"):
+    for name in ("retrieved", "qwen_4b"):
         r = versions[name]
         assert (r["tp"], r["fp"], r["n_clear"]) == (305, 178, 538)
         assert math.isclose(r["correct"] / 538, r["clear_solved"])

@@ -21,7 +21,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .idea/
-.vscode/
+.vstraining/
 .DS_Store
 data/
 raw/
@@ -38,6 +38,6 @@ wandb/
 **/results/*
 !**/results/metrics.csv
 !**/results/metrics.json
-!**/results/e10_metrics.json
-!**/results/e11_metrics.json
+!**/results/retrieved_metrics.json
+!**/results/filtered_metrics.json
 !**/results/threshold_sensitivity.csv

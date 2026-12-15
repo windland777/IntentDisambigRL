@@ -1,0 +1,18 @@
+{
+  "When did the Giants win the championship?": [
+    [
+      "Baseball",
+      "The San Francisco Giants play in Major League Baseball."
+    ],
+    [
+      "American football",
+      "The New York Giants play in the National Football League."
+    ]
+  ],
+  "What is the capital city of Italy?": [
+    [
+      "Italy",
+      "Rome is the capital city of Italy."
+    ]
+  ]
+}

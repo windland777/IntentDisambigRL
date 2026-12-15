@@ -1,0 +1,457 @@
+{
+  "routing": {
+    "policy": "default",
+    "tp": 305,
+    "fp": 178,
+    "n_amb": 500,
+    "n_clear": 538,
+    "contrast_hits": 30,
+    "correct": 178,
+    "boundary": 177,
+    "exact": 59,
+    "contrast_rate": 0.06,
+    "clear_solved": 0.3308550185873606,
+    "clear_boundary": 0.32899628252788105
+  },
+  "selected": "rules",
+  "valid_unique": {
+    "4": 199,
+    "3": 194,
+    "2": 75,
+    "1": 15
+  },
+  "chosen_prompt": {
+    "2": 50,
+    "1": 222,
+    "0": 133,
+    "3": 78
+  },
+  "diagnostics": {
+    "p0": {
+      "total": 483,
+      "unique": 483,
+      "incomplete": 6,
+      "identical_sides": 1
+    },
+    "p1": {
+      "total": 483,
+      "unique": 467,
+      "incomplete": 0,
+      "identical_sides": 0
+    },
+    "p2": {
+      "total": 483,
+      "unique": 483,
+      "incomplete": 110,
+      "identical_sides": 1
+    },
+    "p3": {
+      "total": 483,
+      "unique": 482,
+      "incomplete": 22,
+      "identical_sides": 0
+    },
+    "rules": {
+      "total": 483,
+      "unique": 472,
+      "incomplete": 0,
+      "identical_sides": 0
+    },
+    "judge": {
+      "total": 483,
+      "unique": 474,
+      "incomplete": 0,
+      "identical_sides": 0
+    },
+    "dpo": {
+      "total": 483,
+      "unique": 466,
+      "incomplete": 0,
+      "identical_sides": 0
+    },
+    "ensemble": {
+      "total": 483,
+      "unique": 470,
+      "incomplete": 0,
+      "identical_sides": 0
+    }
+  },
+  "all": {
+    "p0": {
+      "n": 305,
+      "lexical": 28,
+      "two_sided": 14,
+      "extra_repeats": 0,
+      "incomplete": 5,
+      "mean_words": 22.81639344262295,
+      "score": 14,
+      "identical_sides": 0,
+      "changed": 0
+    },
+    "p1": {
+      "n": 305,
+      "lexical": 25,
+      "two_sided": 17,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 15.865573770491803,
+      "score": 17,
+      "identical_sides": 0,
+      "changed": 303
+    },
+    "p2": {
+      "n": 305,
+      "lexical": 24,
+      "two_sided": 12,
+      "extra_repeats": 0,
+      "incomplete": 69,
+      "mean_words": 27.386885245901638,
+      "score": 12,
+      "identical_sides": 0,
+      "changed": 302
+    },
+    "p3": {
+      "n": 305,
+      "lexical": 35,
+      "two_sided": 21,
+      "extra_repeats": 0,
+      "incomplete": 15,
+      "mean_words": 24.003278688524592,
+      "score": 21,
+      "identical_sides": 0,
+      "changed": 297
+    },
+    "rules": {
+      "n": 305,
+      "lexical": 30,
+      "two_sided": 19,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 18.908196721311477,
+      "score": 19,
+      "identical_sides": 0,
+      "changed": 221
+    },
+    "judge": {
+      "n": 305,
+      "lexical": 28,
+      "two_sided": 17,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 20.121311475409836,
+      "score": 17,
+      "identical_sides": 0,
+      "changed": 200
+    },
+    "dpo": {
+      "n": 305,
+      "lexical": 28,
+      "two_sided": 16,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 15.688524590163935,
+      "score": 16,
+      "identical_sides": 0,
+      "changed": 289
+    },
+    "ensemble": {
+      "n": 305,
+      "lexical": 30,
+      "two_sided": 17,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 17.695081967213113,
+      "score": 17,
+      "identical_sides": 0,
+      "changed": 236
+    },
+    "oracle": {
+      "lexical": 52,
+      "two_sided": 33
+    },
+    "vs_qwen_4b": {
+      "lexical": {
+        "gained": 7,
+        "lost": 5,
+        "delta": 0.006557377049180328,
+        "low": -0.01639344262295082,
+        "high": 0.029508196721311476
+      },
+      "two_sided": {
+        "gained": 8,
+        "lost": 3,
+        "delta": 0.01639344262295082,
+        "low": -0.003278688524590164,
+        "high": 0.03934426229508197
+      }
+    },
+    "vs_best_single": {
+      "lexical": {
+        "gained": 7,
+        "lost": 5,
+        "delta": 0.006557377049180328,
+        "low": -0.01639344262295082,
+        "high": 0.029508196721311476
+      },
+      "two_sided": {
+        "gained": 8,
+        "lost": 3,
+        "delta": 0.01639344262295082,
+        "low": -0.003278688524590164,
+        "high": 0.03934426229508197
+      }
+    }
+  },
+  "hit": {
+    "p0": {
+      "n": 171,
+      "lexical": 23,
+      "two_sided": 12,
+      "extra_repeats": 0,
+      "incomplete": 4,
+      "mean_words": 23.625730994152047,
+      "score": 12,
+      "identical_sides": 0,
+      "changed": 0
+    },
+    "p1": {
+      "n": 171,
+      "lexical": 20,
+      "two_sided": 14,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 16.65497076023392,
+      "score": 14,
+      "identical_sides": 0,
+      "changed": 169
+    },
+    "p2": {
+      "n": 171,
+      "lexical": 18,
+      "two_sided": 9,
+      "extra_repeats": 0,
+      "incomplete": 36,
+      "mean_words": 27.339181286549707,
+      "score": 9,
+      "identical_sides": 0,
+      "changed": 170
+    },
+    "p3": {
+      "n": 171,
+      "lexical": 25,
+      "two_sided": 14,
+      "extra_repeats": 0,
+      "incomplete": 9,
+      "mean_words": 23.935672514619885,
+      "score": 14,
+      "identical_sides": 0,
+      "changed": 166
+    },
+    "rules": {
+      "n": 171,
+      "lexical": 24,
+      "two_sided": 15,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 21.56140350877193,
+      "score": 15,
+      "identical_sides": 0,
+      "changed": 117
+    },
+    "judge": {
+      "n": 171,
+      "lexical": 22,
+      "two_sided": 12,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 21.01169590643275,
+      "score": 12,
+      "identical_sides": 0,
+      "changed": 114
+    },
+    "dpo": {
+      "n": 171,
+      "lexical": 23,
+      "two_sided": 13,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 16.567251461988302,
+      "score": 13,
+      "identical_sides": 0,
+      "changed": 162
+    },
+    "ensemble": {
+      "n": 171,
+      "lexical": 24,
+      "two_sided": 13,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 19.584795321637426,
+      "score": 13,
+      "identical_sides": 0,
+      "changed": 126
+    },
+    "oracle": {
+      "lexical": 34,
+      "two_sided": 20
+    },
+    "vs_qwen_4b": {
+      "lexical": {
+        "gained": 3,
+        "lost": 2,
+        "delta": 0.005847953216374269,
+        "low": -0.017543859649122806,
+        "high": 0.03508771929824561
+      },
+      "two_sided": {
+        "gained": 4,
+        "lost": 1,
+        "delta": 0.017543859649122806,
+        "low": -0.005847953216374269,
+        "high": 0.04678362573099415
+      }
+    },
+    "vs_best_single": {
+      "lexical": {
+        "gained": 3,
+        "lost": 2,
+        "delta": 0.005847953216374269,
+        "low": -0.017543859649122806,
+        "high": 0.03508771929824561
+      },
+      "two_sided": {
+        "gained": 4,
+        "lost": 1,
+        "delta": 0.017543859649122806,
+        "low": -0.005847953216374269,
+        "high": 0.04678362573099415
+      }
+    }
+  },
+  "miss": {
+    "p0": {
+      "n": 134,
+      "lexical": 5,
+      "two_sided": 2,
+      "extra_repeats": 0,
+      "incomplete": 1,
+      "mean_words": 21.78358208955224,
+      "score": 2,
+      "identical_sides": 0,
+      "changed": 0
+    },
+    "p1": {
+      "n": 134,
+      "lexical": 5,
+      "two_sided": 3,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 14.85820895522388,
+      "score": 3,
+      "identical_sides": 0,
+      "changed": 134
+    },
+    "p2": {
+      "n": 134,
+      "lexical": 6,
+      "two_sided": 3,
+      "extra_repeats": 0,
+      "incomplete": 33,
+      "mean_words": 27.44776119402985,
+      "score": 3,
+      "identical_sides": 0,
+      "changed": 132
+    },
+    "p3": {
+      "n": 134,
+      "lexical": 10,
+      "two_sided": 7,
+      "extra_repeats": 0,
+      "incomplete": 6,
+      "mean_words": 24.08955223880597,
+      "score": 7,
+      "identical_sides": 0,
+      "changed": 131
+    },
+    "rules": {
+      "n": 134,
+      "lexical": 6,
+      "two_sided": 4,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 15.522388059701493,
+      "score": 4,
+      "identical_sides": 0,
+      "changed": 104
+    },
+    "judge": {
+      "n": 134,
+      "lexical": 6,
+      "two_sided": 5,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 18.98507462686567,
+      "score": 5,
+      "identical_sides": 0,
+      "changed": 86
+    },
+    "dpo": {
+      "n": 134,
+      "lexical": 5,
+      "two_sided": 3,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 14.567164179104477,
+      "score": 3,
+      "identical_sides": 0,
+      "changed": 127
+    },
+    "ensemble": {
+      "n": 134,
+      "lexical": 6,
+      "two_sided": 4,
+      "extra_repeats": 0,
+      "incomplete": 0,
+      "mean_words": 15.283582089552239,
+      "score": 4,
+      "identical_sides": 0,
+      "changed": 110
+    },
+    "oracle": {
+      "lexical": 18,
+      "two_sided": 13
+    },
+    "vs_qwen_4b": {
+      "lexical": {
+        "gained": 4,
+        "lost": 3,
+        "delta": 0.007462686567164179,
+        "low": -0.029850746268656716,
+        "high": 0.04477611940298507
+      },
+      "two_sided": {
+        "gained": 4,
+        "lost": 2,
+        "delta": 0.014925373134328358,
+        "low": -0.022388059701492536,
+        "high": 0.05223880597014925
+      }
+    },
+    "vs_best_single": {
+      "lexical": {
+        "gained": 4,
+        "lost": 3,
+        "delta": 0.007462686567164179,
+        "low": -0.029850746268656716,
+        "high": 0.04477611940298507
+      },
+      "two_sided": {
+        "gained": 4,
+        "lost": 2,
+        "delta": 0.014925373134328358,
+        "low": -0.022388059701492536,
+        "high": 0.05223880597014925
+      }
+    }
+  }
+}

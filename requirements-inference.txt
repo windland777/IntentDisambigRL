@@ -1,0 +1,4 @@
+numpy
+pyarrow
+torch>=2.7.1
+transformers==5.5.4
